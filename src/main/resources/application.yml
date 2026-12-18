@@ -1,0 +1,45 @@
+server:
+  port: 8080
+  servlet:
+    session:
+      timeout: 8h
+    encoding:
+      charset: UTF-8
+      force: true
+
+spring:
+  application:
+    name: nav
+  datasource:
+    # 达梦 DM8：换成服务器实际 IP
+    url: jdbc:dm://127.0.0.1:5236?socketTimeout=60000&connectTimeout=10000
+    driver-class-name: dm.jdbc.driver.DmDriver
+    username: SYSDBA
+
+    password:
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 1
+      connection-timeout: 10000
+      validation-timeout: 5000
+      connection-test-query: SELECT 1
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+  web:
+    resources:
+      cache:  
+        period: 0
+  mvc:
+    throw-exception-if-no-handler-found: false
+
+logging:
+  level:
+    root: INFO
+    com.hfgx.nav: INFO
+  file:
+    name: logs/nav.log
+  logback:
+    rollingpolicy:
+      max-file-size: 20MB
+      max-history: 14
