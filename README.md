@@ -31,17 +31,14 @@
 
 ### 1. 配置（必填）
 
-```bash
-cp config/application.yml.example config/application.yml
+```
+填写自己的数据库密码
 ```
 
 编辑 `config/application.yml`，**必填**项：
 
 | 配置项 | 必填 | 说明 |
 |---|---|---|
-| `spring.datasource.url` | ✅ | `jdbc:dm://数据库IP:5236?socketTimeout=60000&connectTimeout=10000`（端口后不要加 `/nav`，那是库名不是模式） |
-| `spring.datasource.username` | ✅ | 达梦用户，如 `SYSDBA`（需要建模式 / 建表权限） |
-| `spring.datasource.password` | ✅ | 达梦口令；也可用环境变量 `SPRING_DATASOURCE_PASSWORD` 覆盖（优先级更高） |
 | `server.port` | 否 | 默认 `8080` |
 | `spring.datasource.schema` | 否 | 表所在模式（达梦 schema），默认 `NAV`，启动时不存在会自动创建；留空 = 不切模式 |
 | `nav.files.dir` | 否 | 附件存放目录，默认 `./files` |
