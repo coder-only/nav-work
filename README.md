@@ -21,6 +21,11 @@
 | 前端 | 原生 JS + CSS，无构建；wangEditor 5、marked 离线内置 |
 | 构建 | Maven |
 
+## 软件界面
+![img.png](img.png)
+
+![img_1.png](img_1.png)
+
 ## 快速开始
 
 ### 环境要求
