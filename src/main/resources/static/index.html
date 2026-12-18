@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>易办公</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="wangeditor/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#/nav" data-close-tab>
+    <div class="logo">易</div>
+    <div class="brand-text">
+      <h1>易办公</h1>
+      <p>公司内部办公导航与资料库</p>
+    </div>
+  </a>
+<nav class="main-nav" id="mainNav"></nav>
+<div class="top-actions" id="topActions"></div>
+</header>
+
+<main id="view" class="view"></main>
+
+<div class="modal" id="modal" hidden>
+  <div class="dialog" id="dialog">
+    <div class="dialog-head">
+      <h2 id="modalTitle"></h2>
+      <button class="x" id="modalClose">×</button>
+    </div>
+    <div class="dialog-body" id="modalBody"></div>
+    <div class="dialog-foot" id="modalFoot"></div>
+  </div>
+</div>
+
+<div class="modal modal-sub" id="modal2" hidden>
+  <div class="dialog" id="dialog2">
+    <div class="dialog-head">
+      <h2 id="modal2Title"></h2>
+      <button class="x" id="modal2Close">×</button>
+    </div>
+    <div class="dialog-body" id="modal2Body"></div>
+    <div class="dialog-foot" id="modal2Foot"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="wangeditor/index.js"></script>
+<script src="marked.min.js"></script>
+<script src="app.js"></script>
+<script src="projects.js"></script>
+<script src="misc.js"></script>
+<script src="knowledge.js"></script>
+<script src="admin.js"></script>
+<script>Nav.init();</script>
+</body>
+</html>
