@@ -1,6 +1,6 @@
 # 易办公（nav）
 
-公司内的办公导航与资料库：前后端一体的单体应用，单 jar 部署，达梦 DM8 存储，前端原生 JS 免构建。
+公司内网的办公导航与资料库：前后端一体的单体应用，单 jar 部署，达梦 DM8 存储，前端原生 JS 免构建。
 
 ## 功能
 
@@ -39,10 +39,11 @@ cp config/application.yml.example config/application.yml
 
 | 配置项 | 必填 | 说明 |
 |---|---|---|
-| `spring.datasource.url` | ✅ | `jdbc:dm://数据库IP:5236?socketTimeout=60000&connectTimeout=10000`（端口后不要加 `/nav`，那是库名不是 schema） |
+| `spring.datasource.url` | ✅ | `jdbc:dm://数据库IP:5236?socketTimeout=60000&connectTimeout=10000`（端口后不要加 `/nav`，那是库名不是模式） |
 | `spring.datasource.username` | ✅ | 达梦用户，如 `SYSDBA`（需要建模式 / 建表权限） |
 | `spring.datasource.password` | ✅ | 达梦口令；也可用环境变量 `SPRING_DATASOURCE_PASSWORD` 覆盖（优先级更高） |
 | `server.port` | 否 | 默认 `8080` |
+| `spring.datasource.schema` | 否 | 表所在模式（达梦 schema），默认 `NAV`，启动时不存在会自动创建；留空 = 不切模式 |
 | `nav.files.dir` | 否 | 附件存放目录，默认 `./files` |
 
 ### 2. 启动
@@ -76,7 +77,7 @@ java -jar target/nav-1.0.jar
 - `ROWNUM` 分页（后台操作记录）
 - `CLOB` 大字段（富文本正文）
 - `ALTER TABLE ... MODIFY ...`、`RENAME COLUMN`
-- `CREATE SCHEMA NAV AUTHORIZATION <用户>`（启动时自动执行）
+- `CREATE SCHEMA NAV AUTHORIZATION <用户>`（启动时自动执行，模式名取自 `spring.datasource.schema`）
 
 ### 支持 MySQL 吗？
 
@@ -85,8 +86,8 @@ java -jar target/nav-1.0.jar
 | 位置 | 需要改什么 |
 |---|---|
 | `pom.xml` | 达梦驱动 `DmJdbcDriver8` 换成 `mysql-connector-java` |
-| `config/application.yml` | `url` 改 `jdbc:mysql://IP:3306/nav?...`，`driver-class-name` 改 `com.mysql.cj.jdbc.Driver`，删掉 `hikari.schema` |
-| `config/DataSourceConfig.java` | 删掉 `CREATE SCHEMA` 与 `setSchema("NAV")`（MySQL 建库用 `CREATE DATABASE nav`） |
+| `config/application.yml` | `url` 改 `jdbc:mysql://IP:3306/nav?...`，`driver-class-name` 改 `com.mysql.cj.jdbc.Driver`，`spring.datasource.schema` 留空（MySQL 建库用 `CREATE DATABASE nav`） |
+| `config/DataSourceConfig.java` | 跳过 `CREATE SCHEMA` 与 `setSchema` |
 | `config/SchemaInitializer.java` | `IDENTITY(1,1)` → `AUTO_INCREMENT`；`CLOB` → `LONGTEXT`；`ALTER TABLE ... MODIFY CONTENT CLOB` → `MODIFY CONTENT LONGTEXT` |
 | `dao/NavDao.listAuditPage` | `ROWNUM` 嵌套分页 → `LIMIT ?,?` |
 | 表名大小写 | SQL 里表名都是大写；Linux 上的 MySQL 默认区分大小写，需要 `lower_case_table_names=1` 或把表名统一改小写 |
@@ -101,7 +102,7 @@ nav/
 └── src/main/
     ├── java/com/jingyuan/nav/
     │   ├── NavApplication.java
-    │   ├── config/                  # 数据源（自动建 NAV 模式）、建表、登录拦截、MVC
+    │   ├── config/                  # 数据源（自动建 schema）、建表、登录拦截、MVC
     │   ├── controller/              # REST 接口
     │   ├── dao/                     # JdbcTemplate 数据访问
     │   ├── model/                   # 实体
@@ -112,7 +113,7 @@ nav/
                                      # knowledge.js / admin.js / style.css / wangeditor/
 ```
 
-## 数据表（全部在 NAV 模式下，`NAV_` 前缀）
+## 数据表（全部在 `spring.datasource.schema` 指定的模式下，`NAV_` 前缀）
 
 | 表 | 用途 |
 |---|---|

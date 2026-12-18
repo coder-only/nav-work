@@ -17,6 +17,8 @@ spring:
     username: SYSDBA
 
     password:
+    # 数据库的库名,在达梦数据库中是scheme.
+    schema: NAV
     hikari:
       maximum-pool-size: 5
       minimum-idle: 1
@@ -32,6 +34,7 @@ spring:
         period: 0
   mvc:
     throw-exception-if-no-handler-found: false
+
 
 logging:
   level:
